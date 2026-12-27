@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS assistant_github_approvals (
+    id VARCHAR(36) PRIMARY KEY, user_id BIGINT NOT NULL,
+    session_id VARCHAR(191) NOT NULL, project_id VARCHAR(191) NOT NULL,
+    tool VARCHAR(64) NOT NULL, body TEXT NOT NULL, state VARCHAR(16) NOT NULL,
+    result TEXT NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

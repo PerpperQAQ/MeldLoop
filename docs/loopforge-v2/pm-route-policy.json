@@ -1,0 +1,322 @@
+[
+  {
+    "method": "GET",
+    "path": "/healthz",
+    "policy": "public health"
+  },
+  {
+    "method": "GET",
+    "path": "/pm/",
+    "policy": "public shell; no business data"
+  },
+  {
+    "method": "GET",
+    "path": "/chatbot/assets/*filepath",
+    "policy": "public static assets"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/session",
+    "policy": "RS256 and exact Origin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/task-search",
+    "policy": "active task.read grant on the task or its project; title and project only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/me",
+    "policy": "current signed identity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/me/capabilities",
+    "policy": "task.read; current issue scope"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects",
+    "policy": "current project/task grant object set and catalog CAS"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/issues",
+    "policy": "current task.read object set and matching count"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/search",
+    "policy": "same task.read set; public result only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/export",
+    "policy": "same task.read set; public result only"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/backup-status",
+    "policy": "member.manage"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/grants",
+    "policy": "member.manage"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/connections",
+    "policy": "owner or connection.use:execution"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/history-requests",
+    "policy": "own request or history.manage"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue",
+    "policy": "task.read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/history",
+    "policy": "history.read"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/events",
+    "policy": "task.read; subject/project/issue/revision-bound cursor; live recheck"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/operations/:operation",
+    "policy": "original actor plus current source capability"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/projects",
+    "policy": "identity; workspace catalog CAS"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/projects/:project/issues",
+    "policy": "task.create"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/issues/:issue/comments",
+    "policy": "comment.write; no execution"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/issues/:issue/history-requests",
+    "policy": "task.read and scope acknowledgement"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/history-requests/:request/decisions",
+    "policy": "history.manage and history.read; no self approval"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/grants",
+    "policy": "member.manage and delegated capability; explicit history management"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/grants/:grant/revoke",
+    "policy": "member.manage; history.manage or connection owner when relevant"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/connections",
+    "policy": "connection.manage; own trusted credential slot; parent CAS"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/connections/:connection/grants",
+    "policy": "connection.manage and connection owner"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/connections/:connection/revoke",
+    "policy": "connection.manage and connection owner"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/connections/:connection/reauthorize",
+    "policy": "connection.manage and original connection owner; matching trusted credential slot and project revision"
+  },
+  {
+    "method": "GET",
+    "path": "/favicon.ico",
+    "policy": "public static icon"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/comments",
+    "policy": "task.read; PM subject comments only, no native history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/context",
+    "policy": "task.read, filtered current sources"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/contexts/:context",
+    "policy": "task.read on task and original sources, verified immutable input digest"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/projects/:project/rules",
+    "policy": "rule.decide, matching source scope"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/rules/:rule/confirm",
+    "policy": "rule.decide and current candidate revision"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/issues/:issue/brief",
+    "policy": "task.create, task.read on issue and referenced sources"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/issues/:issue/contexts",
+    "policy": "task.read, filtered current sources"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/rule-candidates",
+    "policy": "rule.decide plus task.read on selected scope"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/coordination/compare",
+    "policy": "coordination.review in project; both effective references belong to distinct readable tasks; no-store"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/contexts/:context/rule-baseline",
+    "policy": "coordination.review in project; task and every original context source readable; no-store"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/checks",
+    "policy": "coordination.review and current task.read on both immutable sources"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/checks/:check",
+    "policy": "coordination.review and current task.read on both immutable sources"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/reminder-policy",
+    "policy": "coordination.review"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/projects/:project/reminder-policy",
+    "policy": "coordination.review; revision and audited category decision"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/projects/:project/reminders/sync",
+    "policy": "recipient session, current source grants, pull delivery under project lock"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/reminders/:id",
+    "policy": "delivered to recipient and all current source grants"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/impact-plans",
+    "policy": "read both original sources"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/checks/:check/decisions",
+    "policy": "coordination.review and rule.decide, both sources current"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/impact-items/:item",
+    "policy": "assigned task executor or independent waiver reviewer, both sources current"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/overview",
+    "policy": "visible project tasks and own executable assignments with both sources current and readable"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/overview/items/:item",
+    "policy": "own executable assignment with both sources current and readable"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/impact-plans",
+    "policy": "project and both source tasks readable"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/decisions/:decision/bundles",
+    "policy": "read both tasks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/decisions/:decision/bundles/:bundle",
+    "policy": "read both tasks and matching decision"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/decisions/:decision/bundles",
+    "policy": "review and decide, both tasks, trusted build registry"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/bundles/:bundle/actions",
+    "policy": "review and decide, both tasks and fixed checks"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/decisions/:decision/development-preview",
+    "policy": "read both tasks before and after rendering a registered origin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/issues/:issue/handoff-brief",
+    "policy": "current recipient task.read, authorized dependencies and both sources for each decision; private history excluded"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/checks",
+    "policy": "project.read, coordination.review and both source task reads"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/checks/:check",
+    "policy": "project.read, coordination.review and both source task reads; detail bound to project"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/knowledge",
+    "policy": "project.read and visible scope; confirmed notes require both source reads and current fixed evidence for effective status"
+  },
+  {
+    "method": "GET",
+    "path": "/api/pm/v1/projects/:project/delivery",
+    "policy": "project.read plus both sources per decision, review and decide for actions"
+  },
+  {
+    "method": "POST",
+    "path": "/api/pm/v1/issues/:issue/participation",
+    "policy": "member.manage and task.read; assignment only; recipient read access checked independently"
+  }
+]

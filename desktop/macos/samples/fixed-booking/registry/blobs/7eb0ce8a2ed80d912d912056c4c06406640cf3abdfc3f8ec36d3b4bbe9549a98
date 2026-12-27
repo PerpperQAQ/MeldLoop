@@ -1,0 +1,1 @@
+CREATE TABLE booking(id int PRIMARY KEY, duration_seconds int NOT NULL, schema_version int DEFAULT 2); GRANT SELECT ON booking TO booking_reader;

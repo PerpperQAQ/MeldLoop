@@ -1,0 +1,23 @@
+import {execFileSync} from 'node:child_process';
+import {createServer} from 'node:http';
+export const server = () => createServer((req,res) => {
+  if(req.headers['x-preview-token']!==process.env.PREVIEW_TOKEN){res.writeHead(403);res.end();return;}
+  res.writeHead(200,{'content-type':'application/json'});
+  res.end(JSON.stringify({id:'fixture', duration_seconds: Number(execFileSync(process.env.PSQL,['-XAt','-v','ON_ERROR_STOP=1','-c','SELECT duration_seconds FROM booking WHERE id=1'],{encoding:'utf8'}).trim())}));
+});
+
+const RELEASE="v1";
+import {createServer as renderServer} from 'node:http';
+import {durationLabel} from './web.ts';
+const api=server();await new Promise(ok=>api.listen(0,'127.0.0.1',ok));
+const base='http://127.0.0.1:'+api.address().port;
+const view=renderServer(async(req,res)=>{
+ if(req.headers['x-preview-token']!==process.env.PREVIEW_TOKEN){res.writeHead(403);res.end();return;}
+ if(req.method!=='GET'){res.writeHead(405);res.end();return;}
+ const body=await(await fetch(base+'/api/bookings/fixture',{headers:{'x-preview-token':process.env.PREVIEW_TOKEN}})).json();
+ const page='<main><h1>预约详情</h1><p>'+durationLabel(body.duration_seconds)+'</p><p>'+RELEASE+'</p></main>';
+ if(req.url==='/'){res.setHeader('Content-Type','text/html; charset=utf-8');res.end(page);}
+ else if(req.url==='/api/booking'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify(body));}
+ else if(req.url==='/review'){res.setHeader('Content-Type','application/json');res.end(JSON.stringify({page,response:body}));}
+ else{res.writeHead(404);res.end();}
+});view.listen(0,'127.0.0.1',()=>console.log(view.address().port));

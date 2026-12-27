@@ -1,0 +1,1 @@
+{"stack": "5da7b284898b6ddbdf7ddbc1b312d54e13d74a92fb688045b37fd445bb04798c", "actual_api": {"id": "fixture", "duration_seconds": 90}, "actual_page": "<main><h1>预约详情</h1><p>1.5 分钟</p><p>v2</p></main>", "expected_label": "1.5 分钟", "passed": true}

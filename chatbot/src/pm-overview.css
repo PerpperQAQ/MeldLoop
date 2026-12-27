@@ -1,0 +1,83 @@
+/* Use the same Harness palette and typography as the client navigation. */
+:root {
+  --member-bg:var(--hui-surface); --member-ink:var(--hui-text); --member-muted:var(--hui-muted);
+  --member-soft:var(--hui-soft); --member-line:var(--hui-border); --member-active:var(--hui-accent-soft);
+  --member-accent:var(--hui-accent-hover); --member-card:var(--hui-canvas); --member-edge:var(--hui-border-strong);
+  --member-scheme:light;
+}
+:root[data-theme="dark"] { --member-scheme:dark; }
+.pm-shell.pm-workbench {
+  --pm-bg:var(--member-bg); --pm-ink:var(--member-ink); --pm-muted:var(--member-muted); --pm-soft:var(--member-soft); --pm-line:var(--member-line);
+  font-family:var(--hui-sans); color-scheme:var(--member-scheme); grid-template-columns:240px minmax(0,1fr);
+}
+.pm-workbench .pm-sidebar {padding:32px 20px}
+.pm-workbench .pm-brand {border-bottom:1px solid var(--pm-line);padding-bottom:22px;margin-bottom:25px}
+.pm-workbench .pm-sidebar > details {margin:12px 0;color:var(--pm-muted);font-size:13px}
+.pm-workbench summary {cursor:pointer}
+.pm-workbench :focus-visible {outline:3px solid var(--hui-accent);outline-offset:3px}
+.pm-workbench .pm-person {margin:8px 0}
+.pm-workbench .pm-side-links {display:grid;gap:4px;margin-top:20px}
+.pm-side-links button {text-align:left;background:transparent;border-color:transparent}
+.pm-side-links button[aria-current=page] {background:var(--member-active);color:var(--member-accent);font-weight:650}
+.pm-workbench .pm-main {max-width:1150px;padding:44px clamp(28px,5vw,82px)}
+.pm-workbench .pm-main > header {padding-bottom:25px;border-bottom:1px solid var(--pm-line)}
+.pm-workbench .pm-main h1 {font-size:clamp(27px,3vw,40px);letter-spacing:-.04em}
+.ov-content {display:grid;gap:36px}
+.ov-heading,.ov-source-title {display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+.ov-heading {margin-bottom:12px}
+.ov-heading h2 {font-size:19px;margin:0}
+.ov-heading span,.ov-source-title small,.ov-tasks small {color:var(--pm-muted);font-size:13px}
+.ov-card {padding:24px clamp(18px,3vw,36px);border:1px solid var(--member-edge);border-left:4px solid var(--hui-accent);border-radius:10px;background:var(--member-card);margin-bottom:10px;overflow-wrap:anywhere}
+.ov-context {display:flex;align-items:center;gap:8px;color:var(--member-accent);font-size:14px;font-weight:600}
+.ov-dot {border-radius:50%;background:var(--hui-accent);width:8px;height:8px}
+.ov-card h3 {font-size:24px;line-height:1.4;margin:14px 0 6px}
+.ov-instruction {margin:0 0 20px;color:var(--pm-ink)}
+.ov-actions {display:flex;flex-wrap:wrap;gap:10px}
+.ov-actions button {font-size:14px;padding:8px 14px}
+.ov-actions .ov-primary {background:var(--hui-accent);color:var(--hui-on-accent);border-color:var(--hui-accent)}
+.ov-actions .ov-primary:hover {background:var(--hui-accent-hover)}
+.ov-evidence {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid var(--pm-line);padding-top:16px;margin-top:18px}
+.ov-evidence p {margin:6px 0;font-size:14px}
+.ov-evidence details {font-size:12px;color:var(--pm-muted)}
+.ov-evidence pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.ov-tasks {border-block:1px solid var(--pm-line)}
+.ov-tasks button {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;width:100%;padding:17px 5px;text-align:left;border:none;border-radius:0;white-space:normal;overflow-wrap:anywhere}
+.ov-tasks button+button {border-top:1px solid var(--pm-line)}
+.ov-tasks button span {color:var(--pm-muted)}
+.ov-empty {padding:22px;background:var(--pm-soft);border-radius:8px;color:var(--pm-muted)}
+@media(max-width:850px) and (min-width:761px){.pm-shell.pm-workbench {grid-template-columns:188px minmax(0,1fr)}}
+@media(max-width:760px){
+  .pm-shell.pm-workbench {grid-template-columns:minmax(0,1fr)}
+  .pm-workbench .pm-sidebar {padding:14px 20px;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .pm-workbench .pm-brand {width:100%;padding:0;border:0;margin:0;font-size:20px}
+  .pm-workbench .pm-brand span {display:inline;margin-left:8px}
+  .pm-workbench .pm-sidebar > label {margin:0}
+  .pm-workbench #pm-project {max-width:calc(100% - 70px);width:150px;padding:5px}
+  .pm-workbench .pm-sidebar > details {margin:0}
+  .pm-workbench .pm-side-links {width:100%;display:flex;flex-wrap:wrap;margin:0}
+  .pm-workbench .pm-side-links button {padding:4px 10px;font-size:14px}
+  .pm-workbench .pm-sidebar nav {width:100%;margin:0}
+  .pm-workbench .pm-main {padding:22px 20px}
+  .pm-workbench .pm-main > header {padding-bottom:14px;margin-bottom:20px}
+  .ov-content {gap:24px}
+  .ov-evidence {grid-template-columns:minmax(0,1fr)}
+}
+
+.pm-workbench .pm-panel {overflow-wrap:anywhere}
+
+.pm-filters {display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px}
+.pm-filters label {display:grid;gap:6px}
+.pm-filters .pm-check {display:flex;align-items:center}
+.pm-workbench .pm-panel pre {white-space:pre-wrap;overflow-wrap:anywhere}
+.pm-workbench .pm-panel details {margin-block:10px}
+
+.pm-workbench button.pm-accept-task {
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--hui-accent);
+  color: var(--hui-on-accent);
+  border-color: var(--hui-accent);
+}
+
+.pm-platform-return {display:none;}
+html[data-meldloop-member-desktop] .pm-platform-return {display:inline-block;margin-bottom:12px;color:var(--pm-muted);font-size:13px;}

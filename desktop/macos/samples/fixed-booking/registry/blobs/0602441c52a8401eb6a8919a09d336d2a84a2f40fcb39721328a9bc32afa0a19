@@ -1,0 +1,5 @@
+export function durationLabel(seconds: number): string {
+  return `${seconds / 60} 分钟`;
+}
+
+export const buildVersion = "v2";

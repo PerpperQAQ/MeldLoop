@@ -1,0 +1,21 @@
+#coordDesk { display:grid; gap:16px; color:var(--hui-text); }
+#coordDesk article, #coordDesk .coord-watch { padding:20px; border:1px solid var(--hui-border); border-radius:12px; background:var(--hui-surface); }
+#coordDesk article header { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+#coordDesk h2 { font-size:17px; margin:0; }
+#coordDesk small { display:block; color:var(--hui-muted); overflow-wrap:anywhere; }
+#coordDesk details, #coordDesk p, #coordDesk small { margin:10px 0; }
+#coordDesk p { line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+#coordDesk summary { cursor:pointer; font-weight:550; }
+#coordDesk form, #coordDesk fieldset, #coordDesk label { display:grid; gap:8px; min-width:0; }
+#coordDesk form { gap:14px; margin-top:14px; }
+#coordDesk fieldset { margin:0; border:1px solid var(--hui-border); border-radius:8px; padding:12px; }
+#coordDesk legend, #coordDesk label { font-size:13px; }
+#coordDesk :is(input,select,textarea) { width:100%; max-width:100%; box-sizing:border-box; padding:8px; font:inherit; color:var(--hui-text); background:var(--hui-surface); border:1px solid var(--hui-border); border-radius:6px; }
+#coordDesk textarea { min-height:60px; resize:vertical; }
+#coordDesk form button { justify-self:start; }
+
+#coordDesk .coord-credential { display:flex; align-items:center; flex-wrap:wrap; gap:12px; color:var(--hui-muted); }
+#coordDesk { grid-template-columns:minmax(0,1fr); }
+#coordDesk .coord-closure code { white-space:normal; overflow-wrap:anywhere; }
+
+#coordMemberSample[hidden] { display:none; }

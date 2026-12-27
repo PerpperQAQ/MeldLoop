@@ -1,0 +1,12 @@
+model = "gpt-5.2"
+model_provider = "lfp_fixture"
+approval_policy = "never"
+sandbox_mode = "danger-full-access"
+web_search = "disabled"
+[model_providers.lfp_fixture]
+name = "LFP fixture"
+base_url = "http://127.0.0.1:4242/v1"
+wire_api = "responses"
+requires_openai_auth = false
+supports_websockets = false
+env_key = "LFP_DELEGATE"

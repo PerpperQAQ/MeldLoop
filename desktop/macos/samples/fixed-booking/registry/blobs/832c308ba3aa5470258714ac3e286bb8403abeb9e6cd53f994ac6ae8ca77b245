@@ -1,0 +1,1 @@
+INSERT INTO booking(id,duration_seconds) VALUES(1,90);
